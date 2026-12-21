@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque | Gestion des livres</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- CSS personnalisé -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-book-half"></i>
+            </div>
+            <div>
+                <h4>BookSpace</h4>
+                <span>Library Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MENU PRINCIPAL</p>
+
+            <a href="#" class="menu-item active">
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+            </a>
+
+            <a href="#livres" class="menu-item">
+                <i class="bi bi-book"></i>
+                Gestion des livres
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <i class="bi bi-database-check"></i>
+            <span>API Laravel Connectée</span>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div>
+                <p class="breadcrumb-text">Bibliothèque / Dashboard</p>
+                <h2>Tableau de bord</h2>
+                <p class="header-description">
+                    Gérez votre collection de livres facilement.
+                </p>
+            </div>
+
+            <div class="header-profile">
+                <div class="profile-icon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                    <strong>Administrateur</strong>
+                    <small>Gestionnaire</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="statistics-section">
+
+            <div class="stat-card">
+                <div class="stat-icon icon-books">
+                    <i class="bi bi-book-half"></i>
+                </div>
+                <div>
+                    <p>Total des livres</p>
+                    <h3 id="totalLivres">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-quantity">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <div>
+                    <p>Quantité disponible</p>
+                    <h3 id="totalQuantite">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Books Section -->
+        <section class="books-section" id="livres">
+
+            <div class="section-header">
+                <div>
+                    <h3>Collection des livres</h3>
+                    <p>Consultez et gérez les livres de votre bibliothèque.</p>
+                </div>
+
+                <button class="btn btn-add" data-bs-toggle="modal"
+                    data-bs-target="#livreModal" id="btnAjouter">
+                    <i class="bi bi-plus-lg"></i>
+                    Ajouter un livre
+                </button>
+            </div>
+
+            <!-- Alert Messages -->
+            <div id="alertMessage" class="alert d-none" role="alert"></div>
+
+            <!-- Search -->
+            <div class="search-container">
+                <i class="bi bi-search"></i>
+                <input type="text" id="searchInput"
+                    placeholder="Rechercher par titre ou auteur...">
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table books-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>TITRE</th>
+                            <th>AUTEUR</th>
+                            <th>PRIX (DH)</th>
+                            <th>QUANTITÉ</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="livresTableBody">
+                        <!-- Les livres seront affichés dynamiquement ici -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="emptyMessage" class="empty-message d-none">
+                <i class="bi bi-journal-x"></i>
+                <p>Aucun livre trouvé.</p>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="page-footer">
+            <p>© 2026 BookSpace - Application de gestion de bibliothèque</p>
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- Modal : Ajouter / Modifier un livre -->
+<div class="modal fade" id="livreModal" tabindex="-1"
+    aria-labelledby="livreModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="livreModalLabel">
+                        Ajouter un livre
+                    </h5>
+                    <p class="modal-subtitle">
+                        Remplissez les informations du livre.
+                    </p>
+                </div>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="livreForm">
+
+                    <input type="hidden" id="livreId">
+
+                    <div class="mb-3">
+                        <label for="titre" class="form-label">Titre</label>
+                        <input type="text" class="form-control"
+                            id="titre" placeholder="Titre du livre" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="auteur" class="form-label">Auteur</label>
+                        <input type="text" class="form-control"
+                            id="auteur" placeholder="Nom de l'auteur" required>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label for="prix" class="form-label">
+                                Prix (DH)
+                            </label>
+                            <input type="number" class="form-control"
+                                id="prix" min="0" step="0.01"
+                                placeholder="0.00" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="quantite" class="form-label">
+                                Quantité
+                            </label>
+                            <input type="number" class="form-control"
+                                id="quantite" min="0" step="1"
+                                placeholder="0" required>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-cancel"
+                            data-bs-dismiss="modal">
+                            Annuler
+                        </button>
+
+                        <button type="submit" class="btn btn-add">
+                            <i class="bi bi-check-lg"></i>
+                            Enregistrer
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript personnalisé -->
+<script src="script.js"></script>
+
+</body>
+</html>
